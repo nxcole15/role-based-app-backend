@@ -1,0 +1,32 @@
+body {
+    background-color: #f8f9fa;
+    font-family: Arial, sans-serif;
+}
+
+
+.navbar .btn {
+    margin-left: 5px;
+}
+
+.modal-title {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+
+.modal-content {
+    border-radius: 10px;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+}
+
+
+input.form-control {
+    height: 45px;
+    font-size: 16px;
+}
+
+
+button.btn {
+    height: 45px;
+    font-size: 16px;
+}
