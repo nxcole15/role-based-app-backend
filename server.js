@@ -56,7 +56,7 @@ app.post('/api/login', async (req, res) => {
 
     const user = users.find(u => u.username === username);
     if(!user || !await bcrypt.compare(password, user.password)) {
-        return res.status(401).json({ error: 'Invalid characters' });
+        return res.status(401).json({ error: 'Invalid credentials' });
     }
 
     const token = jwt.sign(
@@ -94,9 +94,12 @@ function authorizeRole(role){
 }
 
 
-
 app.get('/api/profile', authenticateToken, (req, res) => {
     res.json({ user: req.user });
+});
+
+app.get('/api/user/content', authenticateToken, (req, res) => {
+    res.json({ message: `Welcome ${req.user.username}! to user dashboard.`});
 });
 
 app.get('/api/admin/dashboard', authenticateToken, authorizeRole('admin'), (req, res) => {
